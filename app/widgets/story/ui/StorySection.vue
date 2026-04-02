@@ -10,13 +10,13 @@ import Container from '~/shared/ui/Container.vue'
             <span class="text-[220px] md:text-[280px] leading-none font-semibold text-black">
               01
             </span>
-<!--            <span-->
-<!--                class="inline-block text-[140px] md:text-[200px] leading-none font-semibold-->
-<!--         text-transparent bg-clip-text bg-center bg-cover bg-no-repeat-->
-<!--         bg-[url('/images/story-01.jpg')]"-->
-<!--            >-->
-<!--  01-->
-<!--</span>-->
+<!--            <span
+                class="inline-block text-[140px] md:text-[200px] leading-none font-semibold
+         text-transparent bg-clip-text bg-center bg-cover bg-no-repeat
+         bg-[url('/images/story-01.jpg')]"
+            >
+  01
+</span>-->
 
           </div>
         <div class="max-w-xl">
