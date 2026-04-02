@@ -3,7 +3,7 @@ import Container from '~/shared/ui/Container.vue'
 </script>
 
 <template>
-  <section class="bg-[#f9f9f9] py-16">
+  <section id="gallery" class="bg-[#f9f9f9] py-16 scroll-mt-6">
     <Container>
       <div class="space-y-8">
         <h2 class="text-sm md:text-xl font-semibold tracking-[0.25em] uppercase text-black">
@@ -85,4 +85,3 @@ import Container from '~/shared/ui/Container.vue'
 <style scoped lang="scss">
 
 </style>
-

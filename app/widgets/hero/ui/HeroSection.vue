@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import Container from '~/shared/ui/Container.vue';
 
-const heroVariant: 'signature' | 'editorial' = 'signature';
+const heroVariant: 'signature' | 'editorial' = 'editorial';
 const isEditorial = heroVariant === 'editorial';
 </script>
 
