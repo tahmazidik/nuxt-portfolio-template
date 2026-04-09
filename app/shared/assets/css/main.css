@@ -1,8 +1,142 @@
 @import "tailwindcss";
 
 @font-face {
-    font-family: 'Panama';
-    src: url('~/shared/assets/fonts/Panama_Regular.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
+  font-family: 'Panama';
+  src: url('~/shared/assets/fonts/Panama_Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  color-scheme: light;
+  --paper-shadow: 0 24px 80px rgba(84, 63, 43, 0.1);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #f7f1e8;
+  color: #1e1916;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: rgba(198, 154, 113, 0.28);
+  color: #171210;
+}
+
+.paper-grain,
+.dark-grain {
+  position: relative;
+  isolation: isolate;
+}
+
+.paper-grain::before,
+.dark-grain::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.24) 0 0.9px, transparent 1px),
+    radial-gradient(circle at 80% 35%, rgba(72, 45, 24, 0.08) 0 0.8px, transparent 1px),
+    radial-gradient(circle at 30% 80%, rgba(127, 95, 56, 0.07) 0 1px, transparent 1.1px);
+  background-size: 18px 18px, 23px 23px, 27px 27px;
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+}
+
+.dark-grain::before {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.08) 0 0.8px, transparent 1px),
+    radial-gradient(circle at 80% 35%, rgba(255, 214, 179, 0.05) 0 0.8px, transparent 1px),
+    radial-gradient(circle at 30% 80%, rgba(255, 255, 255, 0.04) 0 0.9px, transparent 1px);
+  opacity: 0.28;
+  mix-blend-mode: screen;
+}
+
+.section-reveal {
+  animation: sectionReveal 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-line {
+  display: inline-block;
+  animation: revealLine 880ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.reveal-delay-1 {
+  animation-delay: 90ms;
+}
+
+.reveal-delay-2 {
+  animation-delay: 180ms;
+}
+
+.reveal-delay-3 {
+  animation-delay: 270ms;
+}
+
+.reveal-delay-4 {
+  animation-delay: 360ms;
+}
+
+.soft-divider {
+  position: relative;
+}
+
+.soft-divider::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: min(180px, 100%);
+  background: linear-gradient(90deg, rgba(20, 15, 13, 0.22), rgba(20, 15, 13, 0));
+}
+
+@keyframes sectionReveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.985);
+    filter: blur(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes revealLine {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .section-reveal,
+  .reveal-line,
+  .reveal-delay-1,
+  .reveal-delay-2,
+  .reveal-delay-3,
+  .reveal-delay-4 {
+    animation: none !important;
+  }
 }

@@ -97,6 +97,9 @@ interface StoryChapter {
   image: string
   position: string
   scale: string
+  background: string
+  glow: string
+  accent: string
 }
 
 const chapters: StoryChapter[] = [
@@ -110,6 +113,9 @@ const chapters: StoryChapter[] = [
     image: '/images/story-1-01.jpg',
     position: '48% 24%',
     scale: '175%',
+    background: 'radial-gradient(160% 140% at 0% 0%, #fff8ef 0%, #f6eee1 42%, #efe2d0 100%)',
+    glow: 'radial-gradient(60% 60% at 50% 50%, rgba(232, 187, 122, 0.55) 0%, rgba(232, 187, 122, 0.18) 58%, rgba(232, 187, 122, 0) 100%)',
+    accent: '#d4aa72',
   },
   {
     id: 'texture',
@@ -121,6 +127,9 @@ const chapters: StoryChapter[] = [
     image: '/images/story-2-01.jpg',
     position: '46% 18%',
     scale: '180%',
+    background: 'radial-gradient(160% 140% at 0% 0%, #fbf5ee 0%, #f1e7da 42%, #e7d7c7 100%)',
+    glow: 'radial-gradient(60% 60% at 50% 50%, rgba(186, 142, 108, 0.48) 0%, rgba(186, 142, 108, 0.16) 58%, rgba(186, 142, 108, 0) 100%)',
+    accent: '#b88962',
   },
   {
     id: 'silence',
@@ -132,6 +141,9 @@ const chapters: StoryChapter[] = [
     image: '/images/story-3-01.jpg',
     position: '52% 26%',
     scale: '170%',
+    background: 'radial-gradient(160% 140% at 0% 0%, #fffaf5 0%, #f4eee6 44%, #ece4da 100%)',
+    glow: 'radial-gradient(60% 60% at 50% 50%, rgba(218, 204, 182, 0.52) 0%, rgba(218, 204, 182, 0.16) 58%, rgba(218, 204, 182, 0) 100%)',
+    accent: '#c9b8a4',
   },
   {
     id: 'contrast',
@@ -143,6 +155,9 @@ const chapters: StoryChapter[] = [
     image: '/images/story-4-01.jpg',
     position: '50% 24%',
     scale: '185%',
+    background: 'radial-gradient(160% 140% at 0% 0%, #fef5ef 0%, #efe3d8 42%, #e1d0c0 100%)',
+    glow: 'radial-gradient(60% 60% at 50% 50%, rgba(120, 90, 72, 0.42) 0%, rgba(120, 90, 72, 0.16) 58%, rgba(120, 90, 72, 0) 100%)',
+    accent: '#84624f',
   },
   {
     id: 'memory',
@@ -154,6 +169,9 @@ const chapters: StoryChapter[] = [
     image: '/images/story-5-01.jpg',
     position: '50% 20%',
     scale: '178%',
+    background: 'radial-gradient(160% 140% at 0% 0%, #fff7f3 0%, #efe5df 44%, #e4d4cb 100%)',
+    glow: 'radial-gradient(60% 60% at 50% 50%, rgba(186, 144, 140, 0.45) 0%, rgba(186, 144, 140, 0.14) 58%, rgba(186, 144, 140, 0) 100%)',
+    accent: '#b48d84',
   },
 ]
 
@@ -168,6 +186,18 @@ const storyDigitStyle = computed(() => ({
   backgroundSize: activeChapter.value.scale,
 }))
 
+const storySectionStyle = computed(() => ({
+  backgroundImage: activeChapter.value.background,
+}))
+
+const storyGlowStyle = computed(() => ({
+  backgroundImage: activeChapter.value.glow,
+}))
+
+const storyAccentStyle = computed(() => ({
+  color: activeChapter.value.accent,
+}))
+
 function selectChapter(index: number) {
   activeIndex.value = index
 }
@@ -176,12 +206,19 @@ function selectChapter(index: number) {
 <template>
   <section
     id="about"
-    class="scroll-mt-6 overflow-hidden bg-[radial-gradient(140%_120%_at_0%_0%,#fff8ef_0%,#f5eee2_42%,#efe5d7_100%)] py-24 md:py-32"
+    :style="storySectionStyle"
+    class="paper-grain scroll-mt-6 overflow-hidden py-24 transition-[background-image] duration-700 ease-out md:py-32 section-reveal"
   >
     <Container>
       <div class="grid gap-14 lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)] lg:items-center xl:gap-20">
         <div class="relative flex justify-center pb-10 lg:justify-start lg:pb-24">
-          <div class="pointer-events-none absolute left-1/2 top-0 h-52 w-52 -translate-x-1/2 rounded-full bg-[#d9c4a4]/40 blur-3xl lg:left-16 lg:translate-x-0" />
+          <transition name="glow-shift" mode="out-in">
+            <div
+              :key="`${activeChapter.id}-glow`"
+              :style="storyGlowStyle"
+              class="pointer-events-none absolute left-1/2 top-0 h-60 w-60 -translate-x-1/2 rounded-full blur-3xl lg:left-16 lg:translate-x-0"
+            />
+          </transition>
 
           <div class="relative">
             <transition name="digit-shift" mode="out-in">
@@ -200,27 +237,31 @@ function selectChapter(index: number) {
           <div class="absolute -left-6 top-8 hidden h-24 w-px bg-black/10 lg:block" />
 
           <div class="max-w-2xl">
-            <p class="text-[11px] uppercase tracking-[0.35em] text-neutral-500">
+            <p class="soft-divider pb-4 text-[11px] uppercase tracking-[0.35em] text-neutral-500">
               О языке работ
             </p>
 
-            <transition name="copy-fade" mode="out-in">
-              <h2
-                :key="`${activeChapter.id}-title`"
-                class="mt-5 max-w-2xl font-['Panama'] text-4xl leading-[1.02] text-neutral-900 sm:text-5xl lg:text-6xl"
-              >
-                {{ activeChapter.title }}
-              </h2>
-            </transition>
+            <div class="mt-5 min-h-[8.6rem] sm:min-h-[10rem] lg:min-h-[11.75rem]">
+              <transition name="copy-fade" mode="out-in">
+                <h2
+                  :key="`${activeChapter.id}-title`"
+                  class="max-w-2xl font-['Panama'] text-4xl leading-[1.02] text-neutral-900 sm:text-5xl lg:text-6xl"
+                >
+                  {{ activeChapter.title }}
+                </h2>
+              </transition>
+            </div>
 
-            <transition name="copy-fade" mode="out-in">
-              <p
-                :key="`${activeChapter.id}-body`"
-                class="mt-8 max-w-xl text-base leading-8 text-neutral-700"
-              >
-                {{ activeChapter.body }}
-              </p>
-            </transition>
+            <div class="mt-8 min-h-[6.5rem] sm:min-h-[7rem] lg:min-h-[8rem]">
+              <transition name="copy-fade" mode="out-in">
+                <p
+                  :key="`${activeChapter.id}-body`"
+                  class="max-w-xl text-base leading-8 text-neutral-700"
+                >
+                  {{ activeChapter.body }}
+                </p>
+              </transition>
+            </div>
 
             <div class="mt-8 flex flex-wrap gap-3">
               <button
@@ -231,22 +272,24 @@ function selectChapter(index: number) {
                 :aria-pressed="index === activeIndex"
                 class="group inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[11px] tracking-[0.24em] uppercase transition"
                 :class="index === activeIndex
-                  ? 'border-black bg-black text-white'
-                  : 'border-black/15 bg-white/70 text-neutral-700 hover:border-black/40 hover:text-black'"
+                  ? 'border-black bg-black text-white shadow-[0_18px_34px_rgba(34,24,18,0.14)]'
+                  : 'border-black/15 bg-white/70 text-neutral-700 hover:-translate-y-0.5 hover:border-black/40 hover:text-black hover:shadow-[0_16px_30px_rgba(34,24,18,0.08)]'"
               >
                 <span class="font-semibold">{{ chapter.number }}</span>
                 <span class="opacity-75 group-hover:opacity-100">{{ chapter.label }}</span>
               </button>
             </div>
 
-            <transition name="copy-fade" mode="out-in">
-              <p
-                :key="`${activeChapter.id}-note`"
-                class="mt-8 max-w-lg border-l border-black/15 pl-4 text-sm italic leading-7 text-neutral-600"
-              >
-                {{ activeChapter.note }}
-              </p>
-            </transition>
+            <div class="mt-8 min-h-[4rem] sm:min-h-[4.5rem]">
+              <transition name="copy-fade" mode="out-in">
+                <p
+                  :key="`${activeChapter.id}-note`"
+                  class="max-w-lg border-l border-black/15 pl-4 text-sm italic leading-7 text-neutral-600"
+                >
+                  {{ activeChapter.note }}
+                </p>
+              </transition>
+            </div>
 
             <div class="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center">
               <a
@@ -261,6 +304,13 @@ function selectChapter(index: number) {
                 Эта секция работает как короткий маршрут по внутренней логике работ: от света и фактуры к памяти и послевкусию.
               </p>
             </div>
+
+            <p
+              :style="storyAccentStyle"
+              class="pointer-events-none mt-10 text-[40px] font-semibold uppercase tracking-[0.32em] opacity-[0.18] sm:text-[56px]"
+            >
+              {{ activeChapter.label }}
+            </p>
           </div>
         </div>
       </div>
@@ -280,6 +330,17 @@ function selectChapter(index: number) {
   transform: translateY(12px) scale(0.98);
 }
 
+.glow-shift-enter-active,
+.glow-shift-leave-active {
+  transition: opacity 480ms ease, transform 520ms ease;
+}
+
+.glow-shift-enter-from,
+.glow-shift-leave-to {
+  opacity: 0;
+  transform: translateY(8px) scale(0.9);
+}
+
 .copy-fade-enter-active,
 .copy-fade-leave-active {
   transition: opacity 300ms ease, transform 320ms ease;
@@ -294,6 +355,8 @@ function selectChapter(index: number) {
 @media (prefers-reduced-motion: reduce) {
   .digit-shift-enter-active,
   .digit-shift-leave-active,
+  .glow-shift-enter-active,
+  .glow-shift-leave-active,
   .copy-fade-enter-active,
   .copy-fade-leave-active {
     transition: none;

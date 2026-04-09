@@ -167,13 +167,17 @@ onBeforeUnmount(() => {
 <template>
   <section
     id="gallery"
-    class="scroll-mt-6 py-20 md:py-24 bg-[radial-gradient(140%_140%_at_100%_0%,#f3ebe0_0%,#f8f5ef_45%,#fcfbf8_100%)]"
+    class="paper-grain section-reveal scroll-mt-6 py-20 md:py-24 bg-[radial-gradient(140%_140%_at_100%_0%,#f3ebe0_0%,#f8f5ef_45%,#fcfbf8_100%)]"
   >
     <Container>
-      <div class="space-y-10">
+      <div class="relative space-y-10">
+        <div class="pointer-events-none absolute -top-2 right-0 hidden text-[96px] font-semibold uppercase tracking-[0.24em] text-black/[0.04] lg:block">
+          Archive
+        </div>
+
         <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div class="space-y-3">
-            <p class="text-[11px] uppercase tracking-[0.34em] text-neutral-500">
+            <p class="soft-divider pb-4 text-[11px] uppercase tracking-[0.34em] text-neutral-500">
               Selected works
             </p>
             <h2 class="font-['Panama'] text-4xl sm:text-5xl leading-[1.03] text-neutral-900">
@@ -188,22 +192,23 @@ onBeforeUnmount(() => {
           </p>
         </div>
 
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-3 md:auto-rows-[200px] md:grid-flow-dense">
+        <div class="gallery-grid grid grid-cols-2 gap-x-4 gap-y-3 md:grid-cols-4 md:auto-rows-[200px] md:grid-flow-dense">
           <button
             v-for="(artwork, index) in artworks"
             :key="artwork.id"
             type="button"
             @click="openLightbox(index)"
-            :class="['group relative overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-black/60', artwork.sizeClass]"
+            :class="['gallery-card group relative overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-black/60', artwork.sizeClass]"
             :aria-label="`Открыть работу ${artwork.title}`"
           >
             <img
               :src="artwork.image"
               :alt="artwork.alt"
-              class="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+              class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.08]"
             />
 
             <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+            <div class="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/0 transition duration-500 group-hover:ring-white/25" />
 
             <div class="pointer-events-none absolute inset-x-0 bottom-0 p-3 text-white translate-y-3 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
               <p class="text-xs uppercase tracking-[0.24em] text-white/80">{{ artwork.meta }}</p>
@@ -282,3 +287,33 @@ onBeforeUnmount(() => {
     </Teleport>
   </section>
 </template>
+
+<style scoped>
+.gallery-grid:hover .gallery-card:not(:hover) {
+  opacity: 0.72;
+  transform: scale(0.985);
+}
+
+.gallery-card {
+  transition: transform 450ms ease, opacity 400ms ease, box-shadow 450ms ease;
+}
+
+.gallery-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 60px rgba(44, 31, 20, 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-grid:hover .gallery-card:not(:hover) {
+    opacity: 1;
+    transform: none;
+  }
+
+  .gallery-card,
+  .gallery-card:hover {
+    transition: none;
+    transform: none;
+    box-shadow: none;
+  }
+}
+</style>
