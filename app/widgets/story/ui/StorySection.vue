@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<!-- <script setup lang="ts">
 import Container from '~/shared/ui/Container.vue'
 
 const storyDetails = [
@@ -81,4 +81,222 @@ const storyDigitStyle = {
 
 <style scoped lang="scss">
 
+</style> -->
+
+<script setup lang="ts">
+import { computed, ref } from 'vue'
+import Container from '~/shared/ui/Container.vue'
+
+interface StoryChapter {
+  id: string
+  number: string
+  label: string
+  title: string
+  body: string
+  note: string
+  image: string
+  position: string
+  scale: string
+}
+
+const chapters: StoryChapter[] = [
+  {
+    id: 'origin',
+    number: '01',
+    label: 'Свет',
+    title: 'История начинается с ощущения, а не с эскиза.',
+    body: 'Каждая работа рождается из тихого эмоционального импульса: цвета, света и внутреннего ритма, который нельзя придумать заранее.',
+    note: 'Важнее поймать состояние, чем повторить форму.',
+    image: '/images/story-1-01.jpg',
+    position: '48% 24%',
+    scale: '175%',
+  },
+  {
+    id: 'texture',
+    number: '02',
+    label: 'Фактура',
+    title: 'Я работаю слоями, чтобы у изображения был воздух.',
+    body: 'Фактура строится постепенно: от мягкой подложки к акценту. Это позволяет картине дышать и меняться в зависимости от света в пространстве.',
+    note: 'Тонкие переходы делают эмоцию глубже.',
+    image: '/images/story-2-01.jpg',
+    position: '46% 18%',
+    scale: '180%',
+  },
+  {
+    id: 'silence',
+    number: '03',
+    label: 'Тишина',
+    title: 'Тишина в кадре так же важна, как и детали.',
+    body: 'Я намеренно оставляю паузы и свободные зоны, чтобы взгляд мог остановиться и увидеть главное без визуального шума.',
+    note: 'Свободное пространство направляет внимание мягче любого контраста.',
+    image: '/images/story-3-01.jpg',
+    position: '52% 26%',
+    scale: '170%',
+  },
+  {
+    id: 'contrast',
+    number: '04',
+    label: 'Контраст',
+    title: 'Свет и тень у меня всегда ведут диалог.',
+    body: 'Контраст в работах не про драму ради драмы, а про глубину. Он помогает сохранить интимность даже в крупных форматах.',
+    note: 'Нежность и характер могут существовать в одной композиции.',
+    image: '/images/story-4-01.jpg',
+    position: '50% 24%',
+    scale: '185%',
+  },
+  {
+    id: 'memory',
+    number: '05',
+    label: 'Память',
+    title: 'Я хочу, чтобы картина оставалась в памяти дольше взгляда.',
+    body: 'Для меня важен эффект послевкусия: когда зритель уходит, но образ и настроение продолжают жить внутри как личное воспоминание.',
+    note: 'Хорошая работа не кричит, она остается рядом.',
+    image: '/images/story-5-01.jpg',
+    position: '50% 20%',
+    scale: '178%',
+  },
+]
+
+const defaultChapter = chapters[0]!
+const activeIndex = ref(0)
+
+const activeChapter = computed<StoryChapter>(() => chapters[activeIndex.value] ?? defaultChapter)
+
+const storyDigitStyle = computed(() => ({
+  backgroundImage: `url('${activeChapter.value.image}')`,
+  backgroundPosition: activeChapter.value.position,
+  backgroundSize: activeChapter.value.scale,
+}))
+
+function selectChapter(index: number) {
+  activeIndex.value = index
+}
+</script>
+
+<template>
+  <section
+    id="about"
+    class="scroll-mt-6 overflow-hidden bg-[radial-gradient(140%_120%_at_0%_0%,#fff8ef_0%,#f5eee2_42%,#efe5d7_100%)] py-24 md:py-32"
+  >
+    <Container>
+      <div class="grid gap-14 lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)] lg:items-center xl:gap-20">
+        <div class="relative flex justify-center pb-10 lg:justify-start lg:pb-24">
+          <div class="pointer-events-none absolute left-1/2 top-0 h-52 w-52 -translate-x-1/2 rounded-full bg-[#d9c4a4]/40 blur-3xl lg:left-16 lg:translate-x-0" />
+
+          <div class="relative">
+            <transition name="digit-shift" mode="out-in">
+              <span
+                :key="activeChapter.id"
+                :style="storyDigitStyle"
+                class="inline-block bg-cover bg-no-repeat text-[230px] font-semibold leading-none text-transparent bg-clip-text drop-shadow-[0_12px_24px_rgba(0,0,0,0.08)] sm:text-[280px] md:text-[330px] lg:text-[380px]"
+              >
+                {{ activeChapter.number }}
+              </span>
+            </transition>
+          </div>
+        </div>
+
+        <div class="relative lg:pl-4">
+          <div class="absolute -left-6 top-8 hidden h-24 w-px bg-black/10 lg:block" />
+
+          <div class="max-w-2xl">
+            <p class="text-[11px] uppercase tracking-[0.35em] text-neutral-500">
+              О языке работ
+            </p>
+
+            <transition name="copy-fade" mode="out-in">
+              <h2
+                :key="`${activeChapter.id}-title`"
+                class="mt-5 max-w-2xl font-['Panama'] text-4xl leading-[1.02] text-neutral-900 sm:text-5xl lg:text-6xl"
+              >
+                {{ activeChapter.title }}
+              </h2>
+            </transition>
+
+            <transition name="copy-fade" mode="out-in">
+              <p
+                :key="`${activeChapter.id}-body`"
+                class="mt-8 max-w-xl text-base leading-8 text-neutral-700"
+              >
+                {{ activeChapter.body }}
+              </p>
+            </transition>
+
+            <div class="mt-8 flex flex-wrap gap-3">
+              <button
+                v-for="(chapter, index) in chapters"
+                :key="chapter.id"
+                type="button"
+                @click="selectChapter(index)"
+                :aria-pressed="index === activeIndex"
+                class="group inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[11px] tracking-[0.24em] uppercase transition"
+                :class="index === activeIndex
+                  ? 'border-black bg-black text-white'
+                  : 'border-black/15 bg-white/70 text-neutral-700 hover:border-black/40 hover:text-black'"
+              >
+                <span class="font-semibold">{{ chapter.number }}</span>
+                <span class="opacity-75 group-hover:opacity-100">{{ chapter.label }}</span>
+              </button>
+            </div>
+
+            <transition name="copy-fade" mode="out-in">
+              <p
+                :key="`${activeChapter.id}-note`"
+                class="mt-8 max-w-lg border-l border-black/15 pl-4 text-sm italic leading-7 text-neutral-600"
+              >
+                {{ activeChapter.note }}
+              </p>
+            </transition>
+
+            <div class="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center">
+              <a
+                href="#gallery"
+                class="inline-flex items-center text-[13px] uppercase tracking-[0.28em] text-neutral-800 transition hover:text-black"
+              >
+                Перейти в галерею
+                <span class="ml-3 text-base">→</span>
+              </a>
+
+              <p class="max-w-sm text-sm italic leading-7 text-neutral-500">
+                Эта секция работает как короткий маршрут по внутренней логике работ: от света и фактуры к памяти и послевкусию.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </Container>
+  </section>
+</template>
+
+<style scoped>
+.digit-shift-enter-active,
+.digit-shift-leave-active {
+  transition: opacity 380ms ease, transform 420ms ease;
+}
+
+.digit-shift-enter-from,
+.digit-shift-leave-to {
+  opacity: 0;
+  transform: translateY(12px) scale(0.98);
+}
+
+.copy-fade-enter-active,
+.copy-fade-leave-active {
+  transition: opacity 300ms ease, transform 320ms ease;
+}
+
+.copy-fade-enter-from,
+.copy-fade-leave-to {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .digit-shift-enter-active,
+  .digit-shift-leave-active,
+  .copy-fade-enter-active,
+  .copy-fade-leave-active {
+    transition: none;
+  }
+}
 </style>

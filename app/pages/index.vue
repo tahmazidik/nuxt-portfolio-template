@@ -8,10 +8,10 @@ import ArticleSection from "~/widgets/articles/ui/ArticleSection.vue"
 import ContactSection from "~/widgets/contact/ui/ContactSection.vue"
 
 useSeoMeta({
-  title: 'Valeria Art Studio',
-  description: 'Editorial-style portfolio website for Valeria with a gallery, story, articles, and contact section.',
-  ogTitle: 'Valeria Art Studio',
-  ogDescription: 'Original visual work, curated gallery, and contact details in a polished Nuxt portfolio.',
+  title: 'Valeria, Selected Works',
+  description: 'Цифровая галерея Валерии: живопись, свет, фактура и серия избранных работ в выставочной подаче.',
+  ogTitle: 'Valeria, Selected Works',
+  ogDescription: 'Поэтичная цифровая галерея с избранными работами, художественным манифестом и личным контактом.',
 })
 </script>
 
