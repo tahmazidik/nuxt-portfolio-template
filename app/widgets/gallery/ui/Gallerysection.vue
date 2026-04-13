@@ -98,18 +98,19 @@ interface Artwork {
   title: string
   meta: string
   mood: string
-  sizeClass: string
+  layoutClass: string
+  imageClass?: string
 }
 
 const artworks: Artwork[] = [
-  { id: 1, image: '/images/1.jpg', alt: 'Работа 1', title: 'Теплая тишина', meta: 'Холст, масло, 60x80', mood: 'мягкий свет', sizeClass: 'md:row-span-1' },
-  { id: 2, image: '/images/2.jpg', alt: 'Работа 2', title: 'Вечерний импульс', meta: 'Смешанная техника, 70x100', mood: 'тихое напряжение', sizeClass: 'md:row-span-2' },
-  { id: 3, image: '/images/3.jpg', alt: 'Работа 3', title: 'След света', meta: 'Холст, масло, 60x80', mood: 'воздух и пауза', sizeClass: 'md:row-span-1' },
-  { id: 4, image: '/images/4.jpg', alt: 'Работа 4', title: 'Нежный контраст', meta: 'Акрил, 80x110', mood: 'внутренний ритм', sizeClass: 'md:row-span-2' },
-  { id: 5, image: '/images/5.jpg', alt: 'Работа 5', title: 'Память цвета', meta: 'Холст, масло, 90x120', mood: 'послевкусие', sizeClass: 'md:row-span-2' },
-  { id: 6, image: '/images/7.jpg', alt: 'Работа 6', title: 'Бархатная пауза', meta: 'Смешанная техника, 90x120', mood: 'глубокая тишина', sizeClass: 'md:row-span-2' },
-  { id: 7, image: '/images/8.jpg', alt: 'Работа 7', title: 'Внутреннее цветение', meta: 'Холст, масло, 60x80', mood: 'хрупкое тепло', sizeClass: 'md:row-span-1' },
-  { id: 8, image: '/images/6.jpg', alt: 'Работа 8', title: 'Уходящее эхо', meta: 'Акрил, 60x80', mood: 'тихая память', sizeClass: 'md:row-span-1' },
+  { id: 1, image: '/images/1VS.jpg', alt: 'Живописная работа 1', title: 'Теплая тишина', meta: 'Холст, масло', mood: 'мягкий свет', layoutClass: 'md:col-[1/5] md:row-[1/3]', imageClass: 'object-[50%_44%]' },
+  { id: 2, image: '/images/2VS.jpg', alt: 'Живописная работа 2', title: 'Вечерний импульс', meta: 'Холст, масло', mood: 'тихое напряжение', layoutClass: 'md:col-[1/5] md:row-[3/8]', imageClass: 'object-[48%_42%]' },
+  { id: 3, image: '/images/3VS.jpg', alt: 'Живописная работа 3', title: 'След света', meta: 'Смешанная техника', mood: 'воздух и пауза', layoutClass: 'md:col-[1/5] md:row-[8/10]', imageClass: 'object-[50%_46%]' },
+  { id: 4, image: '/images/4VS.jpg', alt: 'Живописная работа 4', title: 'Нежный контраст', meta: 'Холст, масло', mood: 'внутренний ритм', layoutClass: 'md:col-[5/9] md:row-[1/6]', imageClass: 'object-[50%_24%]' },
+  { id: 5, image: '/images/5VS.jpg', alt: 'Живописная работа 5', title: 'Память цвета', meta: 'Холст, масло', mood: 'послевкусие', layoutClass: 'md:col-[5/9] md:row-[6/10]', imageClass: 'object-[50%_28%]' },
+  { id: 6, image: '/images/6VS.jpg', alt: 'Живописная работа 6', title: 'Бархатная пауза', meta: 'Смешанная техника', mood: 'глубокая тишина', layoutClass: 'md:col-[9/13] md:row-[1/4]', imageClass: 'object-[50%_50%]' },
+  { id: 7, image: '/images/7VS.jpg', alt: 'Живописная работа 7', title: 'Внутреннее цветение', meta: 'Холст, масло', mood: 'хрупкое тепло', layoutClass: 'md:col-[9/13] md:row-[4/6]', imageClass: 'object-[50%_44%]' },
+  { id: 8, image: '/images/8VS.jpg', alt: 'Живописная работа 8', title: 'Уходящее эхо', meta: 'Холст, масло', mood: 'тихая память', layoutClass: 'md:col-[9/13] md:row-[6/10]', imageClass: 'object-[50%_38%]' },
 ]
 
 const activeIndex = ref<number | null>(null)
@@ -192,20 +193,22 @@ onBeforeUnmount(() => {
           </p>
         </div>
 
-        <div class="gallery-grid grid grid-cols-2 gap-x-4 gap-y-3 md:grid-cols-4 md:auto-rows-[200px] md:grid-flow-dense">
+        <div class="gallery-grid grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-12 md:auto-rows-[72px] lg:auto-rows-[86px]">
           <button
             v-for="(artwork, index) in artworks"
             :key="artwork.id"
             type="button"
             @click="openLightbox(index)"
-            :class="['gallery-card group relative overflow-hidden text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-black/60', artwork.sizeClass]"
+            :class="['gallery-card group relative overflow-hidden bg-white/85 p-2 text-left shadow-[0_16px_40px_rgba(48,33,20,0.06)] focus:outline-none focus-visible:ring-2 focus-visible:ring-black/60 md:p-3', artwork.layoutClass]"
             :aria-label="`Открыть работу ${artwork.title}`"
           >
-            <img
-              :src="artwork.image"
-              :alt="artwork.alt"
-              class="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.08]"
-            />
+            <div class="h-full overflow-hidden bg-[#f3eee7]">
+              <img
+                :src="artwork.image"
+                :alt="artwork.alt"
+                :class="['h-full w-full bg-[#f3eee7] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]', artwork.imageClass ?? 'object-center']"
+              />
+            </div>
 
             <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
             <div class="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/0 transition duration-500 group-hover:ring-white/25" />
@@ -290,11 +293,13 @@ onBeforeUnmount(() => {
 
 <style scoped>
 .gallery-grid:hover .gallery-card:not(:hover) {
-  opacity: 0.72;
-  transform: scale(0.985);
+  opacity: 0.76;
+  transform: scale(0.992);
 }
 
 .gallery-card {
+  backface-visibility: hidden;
+  transform: translateZ(0);
   transition: transform 450ms ease, opacity 400ms ease, box-shadow 450ms ease;
 }
 

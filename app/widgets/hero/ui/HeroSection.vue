@@ -40,7 +40,6 @@ import Container from '~/shared/ui/Container.vue'
 
   <section class="dark-grain relative isolate overflow-hidden bg-[#171210] text-white min-h-[680px] h-[88svh] max-h-[980px]">
     <picture class="absolute inset-0">
-      <source srcset="/images/test2.jpg" media="(max-width: 767px)" />
       <img
         src="/images/test1.jpg"
         alt="Портрет и живописные работы Валерии"
