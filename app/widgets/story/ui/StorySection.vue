@@ -62,7 +62,7 @@ const storyDigitStyle = {
             <div class="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center">
               <a
                 href="#gallery"
-                class="inline-flex items-center text-[13px] uppercase tracking-[0.28em] text-neutral-800 transition hover:text-black"
+                class="inline-flex items-center justify-center border border-black/25 px-6 py-3 text-[12px] uppercase tracking-[0.28em] text-neutral-800 transition hover:border-black hover:bg-black hover:text-white"
               >
                 Перейти в галерею
                 <span class="ml-3 text-base">→</span>
@@ -127,9 +127,9 @@ const chapters: StoryChapter[] = [
     image: '/images/story-2-01.jpg',
     position: '46% 18%',
     scale: '180%',
-    background: 'radial-gradient(160% 140% at 0% 0%, #fbf5ee 0%, #f1e7da 42%, #e7d7c7 100%)',
-    glow: 'radial-gradient(60% 60% at 50% 50%, rgba(186, 142, 108, 0.48) 0%, rgba(186, 142, 108, 0.16) 58%, rgba(186, 142, 108, 0) 100%)',
-    accent: '#b88962',
+    background: 'radial-gradient(160% 140% at 0% 0%, #fff7f2 0%, #f4e7e2 44%, #ecd9d3 100%)',
+    glow: 'radial-gradient(60% 60% at 50% 50%, rgba(205, 158, 150, 0.42) 0%, rgba(205, 158, 150, 0.14) 58%, rgba(205, 158, 150, 0) 100%)',
+    accent: '#c9948b',
   },
   {
     id: 'silence',
@@ -141,9 +141,9 @@ const chapters: StoryChapter[] = [
     image: '/images/story-3-01.jpg',
     position: '52% 26%',
     scale: '170%',
-    background: 'radial-gradient(160% 140% at 0% 0%, #fffaf5 0%, #f4eee6 44%, #ece4da 100%)',
-    glow: 'radial-gradient(60% 60% at 50% 50%, rgba(218, 204, 182, 0.52) 0%, rgba(218, 204, 182, 0.16) 58%, rgba(218, 204, 182, 0) 100%)',
-    accent: '#c9b8a4',
+    background: 'radial-gradient(160% 140% at 0% 0%, #fff5f2 0%, #f1e1de 44%, #e8d2cf 100%)',
+    glow: 'radial-gradient(60% 60% at 50% 50%, rgba(199, 140, 139, 0.46) 0%, rgba(199, 140, 139, 0.15) 58%, rgba(199, 140, 139, 0) 100%)',
+    accent: '#bd8484',
   },
   {
     id: 'contrast',
@@ -155,9 +155,9 @@ const chapters: StoryChapter[] = [
     image: '/images/story-4-01.jpg',
     position: '50% 24%',
     scale: '185%',
-    background: 'radial-gradient(160% 140% at 0% 0%, #fef5ef 0%, #efe3d8 42%, #e1d0c0 100%)',
-    glow: 'radial-gradient(60% 60% at 50% 50%, rgba(120, 90, 72, 0.42) 0%, rgba(120, 90, 72, 0.16) 58%, rgba(120, 90, 72, 0) 100%)',
-    accent: '#84624f',
+    background: 'radial-gradient(160% 140% at 0% 0%, #fff2ef 0%, #eedbd9 43%, #dfc5c4 100%)',
+    glow: 'radial-gradient(60% 60% at 50% 50%, rgba(187, 118, 126, 0.5) 0%, rgba(187, 118, 126, 0.17) 58%, rgba(187, 118, 126, 0) 100%)',
+    accent: '#a96f73',
   },
   {
     id: 'memory',
@@ -169,9 +169,9 @@ const chapters: StoryChapter[] = [
     image: '/images/story-5-01.jpg',
     position: '50% 20%',
     scale: '178%',
-    background: 'radial-gradient(160% 140% at 0% 0%, #fff7f3 0%, #efe5df 44%, #e4d4cb 100%)',
-    glow: 'radial-gradient(60% 60% at 50% 50%, rgba(186, 144, 140, 0.45) 0%, rgba(186, 144, 140, 0.14) 58%, rgba(186, 144, 140, 0) 100%)',
-    accent: '#b48d84',
+    background: 'radial-gradient(160% 140% at 0% 0%, #fff0ee 0%, #ead4d4 43%, #d8b8b9 100%)',
+    glow: 'radial-gradient(60% 60% at 50% 50%, rgba(176, 96, 111, 0.54) 0%, rgba(176, 96, 111, 0.18) 58%, rgba(176, 96, 111, 0) 100%)',
+    accent: '#9e5f69',
   },
 ]
 
@@ -294,7 +294,7 @@ function selectChapter(index: number) {
             <div class="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center">
               <a
                 href="#gallery"
-                class="inline-flex items-center text-[13px] uppercase tracking-[0.28em] text-neutral-800 transition hover:text-black"
+                class="inline-flex items-center justify-center border border-black/25 px-6 py-3 text-[12px] uppercase tracking-[0.28em] text-neutral-800 transition hover:border-black hover:bg-black hover:text-white"
               >
                 Перейти в галерею
                 <span class="ml-3 text-base">→</span>

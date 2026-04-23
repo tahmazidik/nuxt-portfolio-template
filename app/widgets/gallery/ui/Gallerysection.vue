@@ -91,38 +91,160 @@ import Container from '~/shared/ui/Container.vue'
 import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import Container from '~/shared/ui/Container.vue'
 
+type CategoryId = 'favourites' | 'oil' | 'painting' | 'abstractions' | 'sketches'
+
 interface Artwork {
-  id: number
+  id: string
+  category: CategoryId
   image: string
   alt: string
   title: string
   meta: string
   mood: string
-  layoutClass: string
   imageClass?: string
 }
 
-const artworks: Artwork[] = [
-  { id: 1, image: '/images/1VS.jpg', alt: 'Живописная работа 1', title: 'Теплая тишина', meta: 'Холст, масло', mood: 'мягкий свет', layoutClass: 'md:col-[1/5] md:row-[1/3]', imageClass: 'object-[50%_44%]' },
-  { id: 2, image: '/images/2VS.jpg', alt: 'Живописная работа 2', title: 'Вечерний импульс', meta: 'Холст, масло', mood: 'тихое напряжение', layoutClass: 'md:col-[1/5] md:row-[3/8]', imageClass: 'object-[48%_42%]' },
-  { id: 3, image: '/images/3VS.jpg', alt: 'Живописная работа 3', title: 'След света', meta: 'Смешанная техника', mood: 'воздух и пауза', layoutClass: 'md:col-[1/5] md:row-[8/10]', imageClass: 'object-[50%_46%]' },
-  { id: 4, image: '/images/4VS.jpg', alt: 'Живописная работа 4', title: 'Нежный контраст', meta: 'Холст, масло', mood: 'внутренний ритм', layoutClass: 'md:col-[5/9] md:row-[1/6]', imageClass: 'object-[50%_24%]' },
-  { id: 5, image: '/images/5VS.jpg', alt: 'Живописная работа 5', title: 'Память цвета', meta: 'Холст, масло', mood: 'послевкусие', layoutClass: 'md:col-[5/9] md:row-[6/10]', imageClass: 'object-[50%_28%]' },
-  { id: 6, image: '/images/6VS.jpg', alt: 'Живописная работа 6', title: 'Бархатная пауза', meta: 'Смешанная техника', mood: 'глубокая тишина', layoutClass: 'md:col-[9/13] md:row-[1/4]', imageClass: 'object-[50%_50%]' },
-  { id: 7, image: '/images/7VS.jpg', alt: 'Живописная работа 7', title: 'Внутреннее цветение', meta: 'Холст, масло', mood: 'хрупкое тепло', layoutClass: 'md:col-[9/13] md:row-[4/6]', imageClass: 'object-[50%_44%]' },
-  { id: 8, image: '/images/8VS.jpg', alt: 'Живописная работа 8', title: 'Уходящее эхо', meta: 'Холст, масло', mood: 'тихая память', layoutClass: 'md:col-[9/13] md:row-[6/10]', imageClass: 'object-[50%_38%]' },
+interface GalleryCategory {
+  id: CategoryId
+  label: string
+  countLabel: string
+  description: string
+}
+
+interface VisibleArtwork extends Artwork {
+  layoutClass: string
+}
+
+const categories: GalleryCategory[] = [
+  {
+    id: 'favourites',
+    label: 'Избранное',
+    countLabel: '8 работ',
+    description: 'Короткая кураторская подборка, с которой лучше начинать знакомство.',
+  },
+  {
+    id: 'oil',
+    label: 'Масло',
+    countLabel: '5 работ',
+    description: 'Более плотные и фактурные работы с мягким внутренним контрастом.',
+  },
+  {
+    id: 'painting',
+    label: 'Живопись',
+    countLabel: '7 работ',
+    description: 'Основная живописная линия: свет, цвет и спокойная композиция.',
+  },
+  {
+    id: 'abstractions',
+    label: 'Абстракции',
+    countLabel: '5 работ',
+    description: 'Работы, где настроение важнее узнаваемого сюжета.',
+  },
+  {
+    id: 'sketches',
+    label: 'Эскизы',
+    countLabel: '14 работ',
+    description: 'Наброски и быстрые состояния, которые показывают живой процесс.',
+  },
 ]
 
+const layoutClasses = [
+  'md:col-span-3 md:row-span-2',
+  'md:col-span-3 md:row-span-3',
+  'md:col-span-3 md:row-span-2',
+  'md:col-span-3 md:row-span-3',
+  'md:col-span-4 md:row-span-3',
+  'md:col-span-4 md:row-span-2',
+  'md:col-span-4 md:row-span-3',
+  'md:col-span-3 md:row-span-2',
+  'md:col-span-3 md:row-span-3',
+  'md:col-span-3 md:row-span-2',
+  'md:col-span-3 md:row-span-3',
+  'md:col-span-4 md:row-span-2',
+]
+
+const imageClasses = [
+  'object-[50%_44%]',
+  'object-[48%_42%]',
+  'object-[50%_46%]',
+  'object-[50%_24%]',
+  'object-[50%_28%]',
+  'object-[50%_50%]',
+  'object-[50%_44%]',
+  'object-[50%_38%]',
+]
+
+function createArtworks(
+  category: CategoryId,
+  folder: string,
+  files: string[],
+  title: string,
+  meta: string,
+  mood: string
+): Artwork[] {
+  return files.map((file, index) => {
+    const number = String(index + 1).padStart(2, '0')
+
+    return {
+      id: `${category}-${number}`,
+      category,
+      image: `/images/${folder}/${file}`,
+      alt: `${title} ${number}`,
+      title: `${title} ${number}`,
+      meta,
+      mood,
+      imageClass: imageClasses[index % imageClasses.length],
+    }
+  })
+}
+
+const allArtworks: Artwork[] = [
+  ...createArtworks('favourites', 'favourites', ['1VS.jpg', '2VS.jpg', '3VS.jpg', '4VS.jpg', '5VS.jpg', '6VS.jpg', '7VS.jpg', '8VS.jpg'], 'Избранная работа', 'Выбранная серия', 'тихая память'),
+  ...createArtworks('oil', 'Oil', ['1.jpg', '2.jpg', '3.jpg', '4.jpg', '7VS.jpg'], 'Работа маслом', 'Холст, масло', 'плотный свет'),
+  ...createArtworks('painting', 'painting', ['1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg', '6.jpg', '7.jpg'], 'Живопись', 'Живописная серия', 'мягкий ритм'),
+  ...createArtworks('abstractions', 'abstractions', ['1.jpg', '2.jpg', '4VS.jpg', '5VS.jpg', '6VS.jpg'], 'Абстракция', 'Абстрактная серия', 'цветовое состояние'),
+  ...createArtworks('sketches', 'sketches', ['1.jpg', '2.jpg', '3.jpg', '4.jpg', '5.jpg', '6.jpg', '7.jpg', '8.jpg', '9.jpg', '10.jpg', '11.jpg', '12.jpg', '13.jpg', '14.jpg'], 'Эскиз', 'Бумага, набросок', 'живой процесс'),
+]
+
+const initialVisibleCount = 8
+const activeCategory = ref<CategoryId>('favourites')
+const visibleCount = ref(initialVisibleCount)
 const activeIndex = ref<number | null>(null)
 
+const activeCategoryData = computed(() => {
+  return categories.find((category) => category.id === activeCategory.value) ?? categories[0]!
+})
+
+const filteredArtworks = computed(() => {
+  return allArtworks.filter((artwork) => artwork.category === activeCategory.value)
+})
+
+const visibleArtworks = computed<VisibleArtwork[]>(() => {
+  return filteredArtworks.value.slice(0, visibleCount.value).map((artwork, index) => ({
+    ...artwork,
+    layoutClass: layoutClasses[index % layoutClasses.length],
+  }))
+})
+
+const canShowMore = computed(() => visibleCount.value < filteredArtworks.value.length)
 const isOpen = computed(() => activeIndex.value !== null)
 const activeArtwork = computed(() => {
   if (activeIndex.value === null) {
     return null
   }
 
-  return artworks[activeIndex.value] ?? null
+  return visibleArtworks.value[activeIndex.value] ?? null
 })
+
+function selectCategory(category: CategoryId) {
+  activeCategory.value = category
+  visibleCount.value = initialVisibleCount
+  activeIndex.value = null
+}
+
+function showMore() {
+  visibleCount.value = Math.min(visibleCount.value + 6, filteredArtworks.value.length)
+}
 
 function openLightbox(index: number) {
   activeIndex.value = index
@@ -137,7 +259,7 @@ function showPrev() {
     return
   }
 
-  activeIndex.value = (activeIndex.value - 1 + artworks.length) % artworks.length
+  activeIndex.value = (activeIndex.value - 1 + visibleArtworks.value.length) % visibleArtworks.value.length
 }
 
 function showNext() {
@@ -145,7 +267,7 @@ function showNext() {
     return
   }
 
-  activeIndex.value = (activeIndex.value + 1) % artworks.length
+  activeIndex.value = (activeIndex.value + 1) % visibleArtworks.value.length
 }
 
 watch(isOpen, (value) => {
@@ -188,14 +310,41 @@ onBeforeUnmount(() => {
           </div>
 
           <p class="max-w-md text-sm leading-7 text-neutral-600">
-            Здесь важна не только каждая отдельная работа, но и то, как они
-            звучат рядом друг с другом: через ритм, масштаб, свет и паузы.
+            {{ activeCategoryData.description }}
           </p>
         </div>
 
-        <div class="gallery-grid grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-12 md:auto-rows-[72px] lg:auto-rows-[86px]">
+        <div class="flex flex-wrap gap-3">
           <button
-            v-for="(artwork, index) in artworks"
+            v-for="category in categories"
+            :key="category.id"
+            type="button"
+            :aria-pressed="category.id === activeCategory"
+            class="group inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[11px] uppercase tracking-[0.22em] transition"
+            :class="category.id === activeCategory
+              ? 'border-black bg-black text-white shadow-[0_18px_34px_rgba(34,24,18,0.14)]'
+              : 'border-black/15 bg-white/70 text-neutral-700 hover:-translate-y-0.5 hover:border-black/40 hover:text-black hover:shadow-[0_16px_30px_rgba(34,24,18,0.08)]'"
+            @click="selectCategory(category.id)"
+          >
+            <span>{{ category.label }}</span>
+            <span class="text-[10px] opacity-60 group-hover:opacity-90">{{ category.countLabel }}</span>
+          </button>
+        </div>
+
+        <div class="flex items-end justify-between gap-6 border-t border-black/10 pt-5">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.32em] text-neutral-400">
+              {{ activeCategoryData.label }}
+            </p>
+            <p class="mt-2 text-sm leading-7 text-neutral-600">
+              Показано {{ visibleArtworks.length }} из {{ filteredArtworks.length }} работ.
+            </p>
+          </div>
+        </div>
+
+        <div class="gallery-grid grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-12 md:auto-rows-[88px] lg:auto-rows-[96px]">
+          <button
+            v-for="(artwork, index) in visibleArtworks"
             :key="artwork.id"
             type="button"
             @click="openLightbox(index)"
@@ -222,7 +371,18 @@ onBeforeUnmount(() => {
         </div>
 
         <div class="mt-8 flex justify-center">
+          <button
+            v-if="canShowMore"
+            type="button"
+            class="inline-flex items-center border border-black/25 px-7 py-3 text-xs uppercase tracking-[0.25em] text-neutral-800 transition hover:border-black hover:bg-black hover:text-white"
+            @click="showMore"
+          >
+            Показать еще
+            <span class="ml-2 text-[11px]">→</span>
+          </button>
+
           <a
+            v-else
             href="#contact"
             class="inline-flex items-center px-7 py-3 text-xs tracking-[0.25em] uppercase border border-black text-neutral-800 hover:bg-black hover:text-white transition"
           >
