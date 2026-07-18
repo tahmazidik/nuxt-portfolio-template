@@ -3,7 +3,7 @@
 </script>
 
 <template>
-  <div class="max-w-6xl mx-auto px-4">
+  <div class="mx-auto w-full max-w-[1380px] px-5 sm:px-8 lg:px-12">
     <slot/>
   </div>
 </template>

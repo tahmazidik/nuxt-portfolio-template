@@ -46,18 +46,19 @@ function handleSubmit() {
 <template>
   <section
     id="contact"
-    class="bg-[radial-gradient(120%_120%_at_0%_0%,#f9f3ea_0%,#f3eadf_44%,#ede2d4_100%)] py-20 md:py-28"
+    class="paper-grain scroll-reveal bg-[#faf7f1] py-24 md:py-32"
   >
     <Container>
       <div class="grid gap-14 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] lg:gap-20">
         <div class="space-y-8">
           <div class="space-y-4">
-            <p class="text-[11px] uppercase tracking-[0.35em] text-neutral-500">
-              Contact
+            <p class="eyebrow text-[#762f43]">
+              06 · Contact
             </p>
 
-            <h2 class="font-['Panama'] text-4xl leading-[1.02] text-neutral-900 sm:text-5xl">
-              Если работа откликнулась, давай продолжим разговор.
+            <h2 class="display-serif text-5xl leading-[0.98] text-[#201b18] sm:text-6xl">
+              Если работа откликнулась —
+              <span class="block italic text-[#762f43]">давайте поговорим.</span>
             </h2>
           </div>
 
@@ -87,7 +88,7 @@ function handleSubmit() {
           </p>
         </div>
 
-        <div class="rounded-[32px] border border-white/60 bg-white/55 p-6 shadow-[0_20px_60px_rgba(76,55,32,0.08)] backdrop-blur md:p-8">
+        <div class="border border-[#201b18]/12 bg-[#f2ece2] p-6 shadow-[0_24px_70px_rgba(76,55,32,0.08)] md:p-9">
           <form class="space-y-8" @submit.prevent="handleSubmit">
             <div class="space-y-2">
               <label for="contact-name" class="text-[11px] uppercase tracking-[0.24em] text-neutral-500">
@@ -144,7 +145,7 @@ function handleSubmit() {
               <button
                 type="submit"
                 :disabled="!isFormValid"
-                class="inline-flex items-center justify-center rounded-full bg-black px-6 py-3 text-[11px] uppercase tracking-[0.26em] text-white transition hover:bg-neutral-900 disabled:cursor-not-allowed disabled:bg-neutral-300"
+                class="solid-button disabled:cursor-not-allowed disabled:border-neutral-300 disabled:bg-neutral-300"
               >
                 Отправить
               </button>

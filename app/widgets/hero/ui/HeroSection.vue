@@ -3,155 +3,80 @@ import Container from '~/shared/ui/Container.vue'
 </script>
 
 <template>
-  <header class="border-b border-black/5 bg-[#f8f2e8]/80 backdrop-blur">
+  <header class="fixed inset-x-0 top-0 z-40 border-b border-[#201b18]/10 bg-[#f8f4ed]/92 backdrop-blur-xl">
     <Container>
-      <div class="flex items-center justify-between py-4">
-        <div class="flex items-center gap-3">
-          <div class="flex h-10 w-10 items-center justify-center rounded-full border border-black/15 text-xs font-semibold">
-            VA
-          </div>
-          <div class="space-y-1">
-            <span class="block text-[11px] font-semibold uppercase tracking-[0.32em] text-neutral-800">
-              Valeria
-            </span>
-            <span class="block text-[10px] uppercase tracking-[0.26em] text-neutral-500">
-              Artist Portfolio
-            </span>
-          </div>
-        </div>
+      <div class="flex h-[72px] items-center justify-between">
+        <a href="#top" class="group flex items-center gap-4" aria-label="В начало страницы">
+          <span class="display-serif text-[27px] leading-none text-[#762f43] transition-transform group-hover:-rotate-3">V.</span>
+          <span class="hidden border-l border-[#201b18]/15 pl-4 sm:block">
+            <span class="block text-[10px] font-semibold uppercase tracking-[0.32em]">Valeria</span>
+            <span class="mt-1 block text-[9px] uppercase tracking-[0.24em] text-[#756b63]">Visual artist</span>
+          </span>
+        </a>
 
-        <nav class="hidden items-center gap-6 text-[11px] uppercase tracking-[0.22em] text-neutral-500 md:flex">
-          <a href="#about" class="transition hover:text-black">О проекте</a>
-          <a href="#gallery" class="transition hover:text-black">Галерея</a>
-          <a href="#interview" class="transition hover:text-black">Манифест</a>
-          <a href="#articles" class="transition hover:text-black">Серии</a>
-          <a href="#contact" class="transition hover:text-black">Контакт</a>
+        <nav class="hidden items-center gap-7 text-[10px] font-semibold uppercase tracking-[0.22em] text-[#756b63] md:flex">
+          <a href="#about" class="transition hover:text-[#762f43]">Об авторе</a>
+          <a href="#gallery" class="transition hover:text-[#762f43]">Работы</a>
+          <a href="#interview" class="transition hover:text-[#762f43]">Манифест</a>
+          <a href="#articles" class="transition hover:text-[#762f43]">Серии</a>
         </nav>
 
-        <a
-          href="#contact"
-          class="hidden items-center justify-center border border-black/20 px-5 py-2 text-[11px] uppercase tracking-[0.25em] text-neutral-700 transition hover:border-black hover:bg-black hover:text-white md:inline-flex"
-        >
-          Написать
+        <a href="#contact" class="solid-button min-h-[40px] px-4 sm:px-5">
+          <span class="hidden sm:inline">Связаться</span><span class="sm:ml-3">↗</span>
         </a>
       </div>
     </Container>
   </header>
 
-  <section class="paper-grain relative isolate overflow-hidden bg-[#c8b4b3] text-[#241c1a] min-h-[620px] h-[calc(100svh-73px)] max-h-[860px]">
-    <picture class="absolute inset-0">
-      <img
-        src="/images/test1.jpg"
-        alt="Портрет и живописные работы Валерии"
-        class="h-full w-full object-cover object-center md:w-[57%] md:scale-[1.01] md:object-[42%_28%]"
-      />
-    </picture>
+  <section id="top" class="paper-grain relative overflow-hidden bg-[#f4eee5] pt-[72px]">
+    <div class="pointer-events-none absolute left-0 top-[72px] h-px w-full bg-[#762f43]/10" />
+    <div class="pointer-events-none absolute -left-32 bottom-0 h-80 w-80 rounded-full bg-[#cba99c]/15 blur-3xl" />
 
-    <div class="absolute inset-0 bg-[linear-gradient(180deg,rgba(20,16,15,0.18)_0%,rgba(20,16,15,0.34)_100%)] md:bg-[linear-gradient(90deg,rgba(0,0,0,0.16)_0%,rgba(0,0,0,0.04)_34%,rgba(198,180,179,0.16)_47%,rgba(200,180,179,0.96)_58%,rgba(200,180,179,1)_100%)]" />
-    <div class="absolute inset-y-0 right-0 hidden w-[46%] bg-[linear-gradient(180deg,#d4c1bf_0%,#c4adad_52%,#b89f9f_100%)] md:block" />
-    <div class="absolute inset-y-0 right-[38%] hidden w-[16%] bg-[linear-gradient(90deg,rgba(32,25,23,0.22)_0%,rgba(196,174,173,0.36)_48%,rgba(196,174,173,0)_100%)] blur-xl md:block" />
-    <div class="pointer-events-none absolute right-[12%] top-[12%] hidden h-72 w-72 rounded-full bg-[radial-gradient(50%_50%_at_50%_50%,rgba(255,244,239,0.36)_0%,rgba(255,244,239,0.16)_56%,rgba(255,244,239,0)_100%)] blur-3xl md:block hero-breath" />
-    <div class="absolute inset-0 bg-gradient-to-t from-[#2a201e]/34 via-transparent to-transparent md:from-transparent" />
+    <Container>
+      <div class="grid min-h-[720px] gap-12 py-12 lg:min-h-[calc(100svh-72px)] lg:grid-cols-[0.86fr_1.14fr] lg:items-center lg:gap-20 lg:py-16">
+        <div class="order-2 lg:order-1 lg:-translate-y-10">
+          <div class="mb-7 flex items-center gap-4">
+            <span class="h-px w-12 bg-[#762f43]" />
+            <p class="eyebrow text-[#762f43]">Selected works · 2024—2026</p>
+          </div>
 
-    <div class="absolute inset-0 z-10">
-      <Container>
-        <div class="flex h-full items-end pb-8 pt-10 md:grid md:grid-cols-[minmax(0,1fr)_minmax(330px,500px)] md:items-center md:gap-8 md:py-8 lg:grid-cols-[minmax(0,1fr)_minmax(380px,540px)]">
-          <div class="hidden md:block" />
+          <h1 class="display-serif max-w-[700px] text-[clamp(52px,6.5vw,96px)] leading-[0.9] text-[#201b18]">
+            <span class="block">Между</span>
+            <span class="block">светом</span>
+            <span class="block pl-[12%] text-[1.04em] italic text-[#762f43] sm:whitespace-nowrap">и памятью.</span>
+          </h1>
 
-          <div class="section-reveal max-w-[620px] space-y-5 rounded-[28px] border border-white/28 bg-[#d7c5c2]/88 p-6 shadow-[0_24px_70px_rgba(45,34,31,0.14)] backdrop-blur-sm md:rounded-none md:border-0 md:bg-transparent md:p-0 md:shadow-none md:backdrop-blur-none">
-            <div aria-hidden="true" class="hidden h-[18px] md:block" />
+          <p class="mt-8 max-w-lg text-[15px] leading-7 text-[#665d56]">
+            Живопись и графика Валерии — наблюдение за состояниями, которые
+            трудно назвать, но невозможно забыть.
+          </p>
 
-            <div class="space-y-4 md:space-y-5">
-              <p class="reveal-line reveal-delay-1 text-[11px] uppercase tracking-[0.35em] text-[#5f4b4a]">
-                Цифровая галерея
-              </p>
-
-              <h1 class="font-['Panama'] text-[clamp(42px,7.6vw,76px)] leading-[0.96] text-[#241c1a] md:text-[clamp(50px,5vw,70px)] xl:text-[76px]">
-                <span class="reveal-line reveal-delay-1 block">Живопись, в которой</span>
-                <span class="reveal-line reveal-delay-2 block">тишина становится</span>
-                <span class="reveal-line reveal-delay-3 block">формой памяти.</span>
-              </h1>
-
-              <p class="reveal-line reveal-delay-3 max-w-xl text-sm leading-7 text-[#4a3a37] md:text-base">
-                Пространство избранных работ Валерии: мягкий свет, многослойная
-                фактура и внутреннее напряжение, которое остается с тобой дольше
-                одного взгляда.
-              </p>
-            </div>
-
-            <div class="flex flex-col gap-5 pt-1">
-              <div class="reveal-line reveal-delay-4 flex flex-wrap gap-4">
-                <a
-                  href="#gallery"
-                  class="inline-flex items-center justify-center border border-[#3b2e2b]/70 px-7 py-3 text-[11px] uppercase tracking-[0.28em] text-[#241c1a] transition hover:bg-[#241c1a] hover:text-[#f8f2e8]"
-                >
-                  Смотреть работы
-                  <span class="ml-2 text-base">→</span>
-                </a>
-
-                <a
-                  href="#about"
-                  class="inline-flex items-center justify-center border border-[#3b2e2b]/28 px-6 py-3 text-[11px] uppercase tracking-[0.28em] text-[#5f4b4a] transition hover:border-[#241c1a] hover:bg-[#241c1a] hover:text-[#f8f2e8]"
-                >
-                  Читать историю
-                </a>
-              </div>
-
-              <p class="reveal-line reveal-delay-4 max-w-xs border-l border-[#6d5551]/26 pl-4 text-sm italic leading-6 text-[#5f4b4a]">
-                Не каталог услуг, а выставочное пространство о свете, паузе и
-                личном ощущении цвета.
-              </p>
-            </div>
+          <div class="mt-9 flex flex-wrap items-center gap-5">
+            <a href="#gallery" class="solid-button">Смотреть работы <span class="ml-5 text-base">↓</span></a>
+            <a href="#about" class="text-[10px] font-semibold uppercase tracking-[0.24em] text-[#756b63] transition hover:text-[#762f43]">
+              Об авторе →
+            </a>
           </div>
         </div>
-      </Container>
 
-      <div class="pointer-events-none absolute bottom-5 left-4 text-[42px] font-semibold uppercase tracking-[0.32em] text-[#241c1a]/14 md:left-8 md:text-[clamp(76px,7vw,116px)]">
-        Selected Works
+        <figure class="relative order-1 mx-auto w-full max-w-[720px] border border-[#201b18]/10 bg-[#e9e1d7] p-3 pb-5 shadow-[0_30px_90px_rgba(55,39,29,0.14)] sm:p-4 sm:pb-6 lg:order-2">
+          <div class="relative overflow-hidden bg-[#d8d0c7]">
+            <img
+              src="/images/test1.jpg"
+              alt="Валерия рисует в альбоме"
+              class="h-[430px] w-full object-cover object-[42%_48%] grayscale sepia-[0.12] contrast-[0.96] sm:h-[540px] lg:h-[min(63vh,620px)]"
+            />
+          </div>
+
+          <figcaption class="relative mt-5 flex items-start justify-between gap-6 border-t border-[#201b18]/15 pt-4">
+            <div>
+              <p class="display-serif text-2xl">Валерия</p>
+              <p class="mt-1 text-xs leading-5 text-[#756b63]">Художник · Живопись и графика</p>
+            </div>
+            <span class="eyebrow whitespace-nowrap text-[#762f43]">Artist portrait · 01</span>
+          </figcaption>
+        </figure>
       </div>
-    </div>
+    </Container>
   </section>
 </template>
-
-<style scoped>
-.hero-breath {
-  animation: heroBreath 9s ease-in-out infinite;
-}
-
-.hero-shimmer {
-  animation: heroShimmer 10s ease-in-out infinite;
-}
-
-@keyframes heroBreath {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-    opacity: 0.72;
-  }
-
-  50% {
-    transform: translate3d(10px, -8px, 0) scale(1.06);
-    opacity: 1;
-  }
-}
-
-@keyframes heroShimmer {
-  0%,
-  100% {
-    transform: translateX(-18px);
-    opacity: 0.2;
-  }
-
-  50% {
-    transform: translateX(18px);
-    opacity: 0.42;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .hero-breath,
-  .hero-shimmer {
-    animation: none;
-  }
-}
-</style>

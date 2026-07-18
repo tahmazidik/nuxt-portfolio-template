@@ -113,9 +113,9 @@ const chapters: StoryChapter[] = [
     image: '/images/story-1-01.jpg',
     position: '48% 24%',
     scale: '175%',
-    background: 'radial-gradient(160% 140% at 0% 0%, #fff8ef 0%, #f6eee1 42%, #efe2d0 100%)',
-    glow: 'radial-gradient(60% 60% at 50% 50%, rgba(232, 187, 122, 0.55) 0%, rgba(232, 187, 122, 0.18) 58%, rgba(232, 187, 122, 0) 100%)',
-    accent: '#d4aa72',
+    background: 'radial-gradient(140% 130% at 0% 0%, #faf7f1 0%, #f1e9dd 56%, #e5d8c8 100%)',
+    glow: 'radial-gradient(60% 60% at 50% 50%, rgba(191, 145, 86, 0.44) 0%, rgba(191, 145, 86, 0) 72%)',
+    accent: '#a6713e',
   },
   {
     id: 'texture',
@@ -127,9 +127,9 @@ const chapters: StoryChapter[] = [
     image: '/images/story-2-01.jpg',
     position: '46% 18%',
     scale: '180%',
-    background: 'radial-gradient(160% 140% at 0% 0%, #fff7f2 0%, #f4e7e2 44%, #ecd9d3 100%)',
-    glow: 'radial-gradient(60% 60% at 50% 50%, rgba(205, 158, 150, 0.42) 0%, rgba(205, 158, 150, 0.14) 58%, rgba(205, 158, 150, 0) 100%)',
-    accent: '#c9948b',
+    background: 'radial-gradient(140% 130% at 0% 0%, #faf7f1 0%, #eee5da 56%, #ddd0c3 100%)',
+    glow: 'radial-gradient(60% 60% at 50% 50%, rgba(118, 47, 67, 0.28) 0%, rgba(118, 47, 67, 0) 72%)',
+    accent: '#8f5360',
   },
   {
     id: 'silence',
@@ -141,9 +141,9 @@ const chapters: StoryChapter[] = [
     image: '/images/story-3-01.jpg',
     position: '52% 26%',
     scale: '170%',
-    background: 'radial-gradient(160% 140% at 0% 0%, #fff5f2 0%, #f1e1de 44%, #e8d2cf 100%)',
-    glow: 'radial-gradient(60% 60% at 50% 50%, rgba(199, 140, 139, 0.46) 0%, rgba(199, 140, 139, 0.15) 58%, rgba(199, 140, 139, 0) 100%)',
-    accent: '#bd8484',
+    background: 'radial-gradient(140% 130% at 0% 0%, #f8f6f0 0%, #e8e4dc 56%, #d6d1c8 100%)',
+    glow: 'radial-gradient(60% 60% at 50% 50%, rgba(91, 79, 72, 0.22) 0%, rgba(91, 79, 72, 0) 72%)',
+    accent: '#756b63',
   },
   {
     id: 'contrast',
@@ -155,9 +155,9 @@ const chapters: StoryChapter[] = [
     image: '/images/story-4-01.jpg',
     position: '50% 24%',
     scale: '185%',
-    background: 'radial-gradient(160% 140% at 0% 0%, #fff2ef 0%, #eedbd9 43%, #dfc5c4 100%)',
-    glow: 'radial-gradient(60% 60% at 50% 50%, rgba(187, 118, 126, 0.5) 0%, rgba(187, 118, 126, 0.17) 58%, rgba(187, 118, 126, 0) 100%)',
-    accent: '#a96f73',
+    background: 'radial-gradient(140% 130% at 0% 0%, #f7f2eb 0%, #e8dcd4 56%, #d7c5c2 100%)',
+    glow: 'radial-gradient(60% 60% at 50% 50%, rgba(118, 47, 67, 0.34) 0%, rgba(118, 47, 67, 0) 72%)',
+    accent: '#762f43',
   },
   {
     id: 'memory',
@@ -169,9 +169,9 @@ const chapters: StoryChapter[] = [
     image: '/images/story-5-01.jpg',
     position: '50% 20%',
     scale: '178%',
-    background: 'radial-gradient(160% 140% at 0% 0%, #fff0ee 0%, #ead4d4 43%, #d8b8b9 100%)',
-    glow: 'radial-gradient(60% 60% at 50% 50%, rgba(176, 96, 111, 0.54) 0%, rgba(176, 96, 111, 0.18) 58%, rgba(176, 96, 111, 0) 100%)',
-    accent: '#9e5f69',
+    background: 'radial-gradient(140% 130% at 0% 0%, #f5eee7 0%, #e4d5d0 56%, #ceb7b8 100%)',
+    glow: 'radial-gradient(60% 60% at 50% 50%, rgba(81, 32, 47, 0.38) 0%, rgba(81, 32, 47, 0) 72%)',
+    accent: '#65283a',
   },
 ]
 
@@ -180,10 +180,8 @@ const activeIndex = ref(0)
 
 const activeChapter = computed<StoryChapter>(() => chapters[activeIndex.value] ?? defaultChapter)
 
-const storyDigitStyle = computed(() => ({
-  backgroundImage: `url('${activeChapter.value.image}')`,
-  backgroundPosition: activeChapter.value.position,
-  backgroundSize: activeChapter.value.scale,
+const storyImageStyle = computed(() => ({
+  objectPosition: activeChapter.value.position,
 }))
 
 const storySectionStyle = computed(() => ({
@@ -207,29 +205,34 @@ function selectChapter(index: number) {
   <section
     id="about"
     :style="storySectionStyle"
-    class="paper-grain scroll-mt-6 overflow-hidden py-24 transition-[background-image] duration-700 ease-out md:py-32 section-reveal"
+    class="paper-grain scroll-reveal scroll-mt-6 overflow-hidden py-24 transition-[background-image] duration-700 ease-out md:py-32 section-reveal"
   >
     <Container>
-      <div class="grid gap-14 lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)] lg:items-center xl:gap-20">
-        <div class="relative flex justify-center pb-10 lg:justify-start lg:pb-24">
+      <div class="grid gap-14 lg:grid-cols-[minmax(0,470px)_minmax(0,1fr)] lg:items-center xl:gap-24">
+        <div class="relative mx-auto w-full max-w-[440px] lg:mx-0">
           <transition name="glow-shift" mode="out-in">
             <div
               :key="`${activeChapter.id}-glow`"
               :style="storyGlowStyle"
-              class="pointer-events-none absolute left-1/2 top-0 h-60 w-60 -translate-x-1/2 rounded-full blur-3xl lg:left-16 lg:translate-x-0"
+              class="pointer-events-none absolute -left-10 top-8 h-72 w-72 rounded-full blur-3xl"
             />
           </transition>
 
-          <div class="relative">
+          <div class="relative border border-[#201b18]/12 bg-[#f8f4ed]/70 p-3 shadow-[0_28px_80px_rgba(55,39,29,0.11)]">
             <transition name="digit-shift" mode="out-in">
-              <span
+              <img
                 :key="activeChapter.id"
-                :style="storyDigitStyle"
-                class="inline-block bg-cover bg-no-repeat text-[230px] font-semibold leading-none text-transparent bg-clip-text drop-shadow-[0_12px_24px_rgba(0,0,0,0.08)] sm:text-[280px] md:text-[330px] lg:text-[380px]"
-              >
-                {{ activeChapter.number }}
-              </span>
+                :src="activeChapter.image"
+                :alt="activeChapter.title"
+                :style="storyImageStyle"
+                class="aspect-[4/5] w-full object-cover grayscale-[0.18]"
+              />
             </transition>
+
+            <div class="absolute inset-x-3 bottom-3 flex items-end justify-between bg-gradient-to-t from-[#201b18]/65 to-transparent px-4 pb-4 pt-16 text-white">
+              <span class="display-serif text-5xl leading-none">{{ activeChapter.number }}</span>
+              <span class="eyebrow">{{ activeChapter.label }}</span>
+            </div>
           </div>
         </div>
 
@@ -237,8 +240,8 @@ function selectChapter(index: number) {
           <div class="absolute -left-6 top-8 hidden h-24 w-px bg-black/10 lg:block" />
 
           <div class="max-w-2xl">
-            <p class="soft-divider pb-4 text-[11px] uppercase tracking-[0.35em] text-neutral-500">
-              О языке работ
+            <p class="eyebrow text-[#762f43]">
+              01 · О языке работ
             </p>
 
             <div class="mt-5 min-h-[8.6rem] sm:min-h-[10rem] lg:min-h-[11.75rem]">
@@ -270,10 +273,10 @@ function selectChapter(index: number) {
                 type="button"
                 @click="selectChapter(index)"
                 :aria-pressed="index === activeIndex"
-                class="group inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[11px] tracking-[0.24em] uppercase transition"
                 :class="index === activeIndex
-                  ? 'border-black bg-black text-white shadow-[0_18px_34px_rgba(34,24,18,0.14)]'
-                  : 'border-black/15 bg-white/70 text-neutral-700 hover:-translate-y-0.5 hover:border-black/40 hover:text-black hover:shadow-[0_16px_30px_rgba(34,24,18,0.08)]'"
+                  ? 'border-[#762f43] text-[#762f43]'
+                  : 'border-[#201b18]/15 text-[#756b63] hover:border-[#762f43]/50 hover:text-[#762f43]'"
+                class="group inline-flex items-center gap-2 border-0 border-b px-1 py-3 text-[11px] tracking-[0.24em] uppercase transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#762f43]/30"
               >
                 <span class="font-semibold">{{ chapter.number }}</span>
                 <span class="opacity-75 group-hover:opacity-100">{{ chapter.label }}</span>
@@ -294,14 +297,14 @@ function selectChapter(index: number) {
             <div class="mt-10 flex flex-col gap-6 sm:flex-row sm:items-center">
               <a
                 href="#gallery"
-                class="inline-flex items-center justify-center border border-black/25 px-6 py-3 text-[12px] uppercase tracking-[0.28em] text-neutral-800 transition hover:border-black hover:bg-black hover:text-white"
+                class="outline-button"
               >
                 Перейти в галерею
                 <span class="ml-3 text-base">→</span>
               </a>
 
               <p class="max-w-sm text-sm italic leading-7 text-neutral-500">
-                Эта секция работает как короткий маршрут по внутренней логике работ: от света и фактуры к памяти и послевкусию.
+                Пять состояний, из которых складывается художественный язык Валерии.
               </p>
             </div>
 

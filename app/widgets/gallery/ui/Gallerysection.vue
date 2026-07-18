@@ -88,7 +88,7 @@ import Container from '~/shared/ui/Container.vue'
 
 
 <script setup lang="ts">
-import { computed, onBeforeUnmount, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import Container from '~/shared/ui/Container.vue'
 
 type CategoryId = 'favourites' | 'oil' | 'painting' | 'abstractions' | 'sketches'
@@ -270,6 +270,24 @@ function showNext() {
   activeIndex.value = (activeIndex.value + 1) % visibleArtworks.value.length
 }
 
+function handleLightboxKeydown(event: KeyboardEvent) {
+  if (!isOpen.value) {
+    return
+  }
+
+  if (event.key === 'Escape') {
+    closeLightbox()
+  } else if (event.key === 'ArrowLeft') {
+    showPrev()
+  } else if (event.key === 'ArrowRight') {
+    showNext()
+  }
+}
+
+onMounted(() => {
+  window.addEventListener('keydown', handleLightboxKeydown)
+})
+
 watch(isOpen, (value) => {
   if (!import.meta.client) {
     return
@@ -284,32 +302,33 @@ onBeforeUnmount(() => {
   }
 
   document.body.style.overflow = ''
+  window.removeEventListener('keydown', handleLightboxKeydown)
 })
 </script>
 
 <template>
   <section
     id="gallery"
-    class="paper-grain section-reveal scroll-mt-6 py-20 md:py-24 bg-[radial-gradient(140%_140%_at_100%_0%,#f3ebe0_0%,#f8f5ef_45%,#fcfbf8_100%)]"
+    class="paper-grain scroll-reveal section-reveal scroll-mt-6 bg-[#faf7f1] py-24 md:py-32"
   >
     <Container>
       <div class="relative space-y-10">
-        <div class="pointer-events-none absolute -top-2 right-0 hidden text-[96px] font-semibold uppercase tracking-[0.24em] text-black/[0.04] lg:block">
-          Archive
+        <div class="pointer-events-none absolute -top-10 right-0 hidden font-['Panama'] text-[150px] italic text-[#762f43]/[0.055] lg:block">
+          Archive.
         </div>
 
         <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <div class="space-y-3">
-            <p class="soft-divider pb-4 text-[11px] uppercase tracking-[0.34em] text-neutral-500">
-              Selected works
+            <p class="eyebrow text-[#762f43]">
+              02 · Selected works
             </p>
-            <h2 class="font-['Panama'] text-4xl sm:text-5xl leading-[1.03] text-neutral-900">
-              Галерея работ,
-              <span class="block">собранная как серия состояний.</span>
+            <h2 class="display-serif max-w-3xl text-5xl leading-[0.96] text-[#201b18] sm:text-6xl lg:text-7xl">
+              Не просто каталог —
+              <span class="block italic text-[#762f43]">маршрут для взгляда.</span>
             </h2>
           </div>
 
-          <p class="max-w-md text-sm leading-7 text-neutral-600">
+          <p class="max-w-sm border-l border-[#762f43]/30 pl-5 text-sm leading-7 text-[#756b63]">
             {{ activeCategoryData.description }}
           </p>
         </div>
@@ -320,10 +339,10 @@ onBeforeUnmount(() => {
             :key="category.id"
             type="button"
             :aria-pressed="category.id === activeCategory"
-            class="group inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[11px] uppercase tracking-[0.22em] transition"
+            class="group inline-flex items-center gap-2 border-0 border-b px-1 py-3 text-[11px] uppercase tracking-[0.22em] transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#762f43]/30"
             :class="category.id === activeCategory
-              ? 'border-black bg-black text-white shadow-[0_18px_34px_rgba(34,24,18,0.14)]'
-              : 'border-black/15 bg-white/70 text-neutral-700 hover:-translate-y-0.5 hover:border-black/40 hover:text-black hover:shadow-[0_16px_30px_rgba(34,24,18,0.08)]'"
+              ? 'border-[#762f43] text-[#762f43]'
+              : 'border-[#201b18]/15 text-[#756b63] hover:border-[#762f43]/50 hover:text-[#762f43]'"
             @click="selectCategory(category.id)"
           >
             <span>{{ category.label }}</span>
@@ -348,18 +367,18 @@ onBeforeUnmount(() => {
             :key="artwork.id"
             type="button"
             @click="openLightbox(index)"
-            :class="['gallery-card group relative overflow-hidden bg-white/85 p-2 text-left shadow-[0_16px_40px_rgba(48,33,20,0.06)] focus:outline-none focus-visible:ring-2 focus-visible:ring-black/60 md:p-3', artwork.layoutClass]"
+            :class="['gallery-card group relative overflow-hidden bg-[#e9e1d7] p-2 text-left shadow-[0_18px_48px_rgba(48,33,20,0.07)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#762f43] md:p-3', artwork.layoutClass]"
             :aria-label="`Открыть работу ${artwork.title}`"
           >
-            <div class="h-full overflow-hidden bg-[#f3eee7]">
+            <div class="isolate h-full overflow-hidden bg-[#fbf8f2] p-2 md:p-3">
               <img
                 :src="artwork.image"
                 :alt="artwork.alt"
-                :class="['h-full w-full bg-[#f3eee7] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]', artwork.imageClass ?? 'object-center']"
+                :class="['h-full w-full object-contain mix-blend-multiply transition-transform duration-700 ease-out group-hover:scale-[1.025]', artwork.imageClass ?? 'object-center']"
               />
             </div>
 
-            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#32151e]/80 via-[#32151e]/5 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
             <div class="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/0 transition duration-500 group-hover:ring-white/25" />
 
             <div class="pointer-events-none absolute inset-x-0 bottom-0 p-3 text-white translate-y-3 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
@@ -374,7 +393,7 @@ onBeforeUnmount(() => {
           <button
             v-if="canShowMore"
             type="button"
-            class="inline-flex items-center border border-black/25 px-7 py-3 text-xs uppercase tracking-[0.25em] text-neutral-800 transition hover:border-black hover:bg-black hover:text-white"
+            class="outline-button"
             @click="showMore"
           >
             Показать еще
@@ -384,7 +403,7 @@ onBeforeUnmount(() => {
           <a
             v-else
             href="#contact"
-            class="inline-flex items-center px-7 py-3 text-xs tracking-[0.25em] uppercase border border-black text-neutral-800 hover:bg-black hover:text-white transition"
+            class="solid-button"
           >
             Перейти к диалогу
             <span class="ml-2 text-[11px]">→</span>
@@ -396,55 +415,64 @@ onBeforeUnmount(() => {
     <Teleport to="body">
       <div
         v-if="isOpen && activeArtwork"
-        class="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm"
+        class="fixed inset-0 z-50 bg-[#1d1115]/95 backdrop-blur-sm"
         role="dialog"
         aria-modal="true"
         aria-label="Просмотр работы"
         @click.self="closeLightbox"
       >
-        <button
-          type="button"
-          class="absolute right-4 top-4 z-10 h-10 w-10 rounded-full border border-white/30 text-white/90 hover:bg-white/10 transition"
-          aria-label="Закрыть просмотр"
-          @click="closeLightbox"
-        >
-          ✕
-        </button>
-
-        <div class="flex h-full w-full items-center justify-center px-4 py-14 md:px-12">
-          <button
-            type="button"
-            class="mr-3 h-10 w-10 shrink-0 rounded-full border border-white/30 text-white hover:bg-white/10 transition"
-            aria-label="Предыдущая работа"
-            @click="showPrev"
-          >
-            ←
-          </button>
-
-          <div class="w-full max-w-5xl">
-            <img
-              :src="activeArtwork.image"
-              :alt="activeArtwork.alt"
-              class="max-h-[74vh] w-full object-contain"
-            />
-
-            <div class="mt-5 flex flex-col gap-1 text-white md:flex-row md:items-end md:justify-between">
-              <p class="text-xl font-medium">{{ activeArtwork.title }}</p>
-              <div class="space-y-1 text-sm uppercase tracking-[0.24em] text-white/75 md:text-right">
-                <p>{{ activeArtwork.meta }}</p>
-                <p>{{ activeArtwork.mood }}</p>
-              </div>
-            </div>
+        <div class="flex h-full w-full flex-col px-4 py-5 text-[#fffaf3] md:px-8 md:py-7">
+          <div class="flex items-center justify-between border-b border-white/15 pb-4">
+            <p class="eyebrow text-white/55">
+              {{ activeCategoryData.label }} · {{ String((activeIndex ?? 0) + 1).padStart(2, '0') }} / {{ String(visibleArtworks.length).padStart(2, '0') }}
+            </p>
+            <button
+              type="button"
+              class="text-[10px] font-semibold uppercase tracking-[0.25em] text-white/70 transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+              aria-label="Закрыть просмотр"
+              @click="closeLightbox"
+            >
+              Закрыть <span class="ml-3 text-base">×</span>
+            </button>
           </div>
 
-          <button
-            type="button"
-            class="ml-3 h-10 w-10 shrink-0 rounded-full border border-white/30 text-white hover:bg-white/10 transition"
-            aria-label="Следующая работа"
-            @click="showNext"
-          >
-            →
-          </button>
+          <div class="grid min-h-0 flex-1 grid-cols-[40px_minmax(0,1fr)_40px] items-center gap-3 py-5 md:grid-cols-[64px_minmax(0,1fr)_64px] md:gap-6">
+            <button
+              type="button"
+              class="display-serif text-4xl text-white/55 transition hover:-translate-x-1 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+              aria-label="Предыдущая работа"
+              @click="showPrev"
+            >
+              ←
+            </button>
+
+            <figure class="mx-auto flex min-h-0 w-full max-w-5xl flex-col items-center">
+              <div class="isolate flex min-h-0 max-h-[72vh] w-full items-center justify-center bg-[#eee6dc] p-2 shadow-[0_30px_90px_rgba(0,0,0,0.28)] md:p-4">
+                <img
+                  :src="activeArtwork.image"
+                  :alt="activeArtwork.alt"
+                  class="max-h-[68vh] max-w-full object-contain mix-blend-multiply"
+                />
+              </div>
+
+              <figcaption class="mt-4 flex w-full flex-col gap-2 border-t border-white/15 pt-4 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <p class="display-serif text-2xl">{{ activeArtwork.title }}</p>
+                  <p class="mt-1 text-xs uppercase tracking-[0.22em] text-white/50">{{ activeArtwork.meta }}</p>
+                </div>
+                <p class="text-xs italic text-white/55">{{ activeArtwork.mood }}</p>
+              </figcaption>
+            </figure>
+
+            <button
+              type="button"
+              class="display-serif text-4xl text-white/55 transition hover:translate-x-1 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+              aria-label="Следующая работа"
+              @click="showNext"
+            >
+              →
+            </button>
+          </div>
         </div>
       </div>
     </Teleport>
