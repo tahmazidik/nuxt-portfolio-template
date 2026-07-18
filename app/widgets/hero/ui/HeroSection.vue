@@ -62,18 +62,18 @@ import Container from '~/shared/ui/Container.vue'
         <figure class="relative order-1 mx-auto w-full max-w-[720px] border border-[#201b18]/10 bg-[#e9e1d7] p-3 pb-5 shadow-[0_30px_90px_rgba(55,39,29,0.14)] sm:p-4 sm:pb-6 lg:order-2">
           <div class="relative overflow-hidden bg-[#d8d0c7]">
             <img
-              src="/images/test1.jpg"
-              alt="Валерия рисует в альбоме"
-              class="h-[430px] w-full object-cover object-[42%_48%] grayscale sepia-[0.12] contrast-[0.96] sm:h-[540px] lg:h-[min(63vh,620px)]"
+              src="/images/test5.jpg"
+              alt="Валерия работает над произведением в мастерской"
+              class="h-[430px] w-full object-cover object-[52%_50%] saturate-[0.72] sepia-[0.08] contrast-[0.96] sm:h-[540px] lg:h-[min(63vh,620px)]"
             />
           </div>
 
           <figcaption class="relative mt-5 flex items-start justify-between gap-6 border-t border-[#201b18]/15 pt-4">
             <div>
               <p class="display-serif text-2xl">Валерия</p>
-              <p class="mt-1 text-xs leading-5 text-[#756b63]">Художник · Живопись и графика</p>
+              <p class="mt-1 text-xs leading-5 text-[#756b63]">Художник · В мастерской</p>
             </div>
-            <span class="eyebrow whitespace-nowrap text-[#762f43]">Artist portrait · 01</span>
+            <span class="eyebrow whitespace-nowrap text-[#762f43]">Studio process · 01</span>
           </figcaption>
         </figure>
       </div>
